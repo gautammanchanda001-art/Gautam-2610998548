@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 5: CSS Text Formatting, Box Model and CSS Units. Full source code and live output.">
+  <meta name="author" content="Gautam Manchanda">
+  <title>Practical 5 – CSS Text Formatting, Box Model and CSS Units | HTML Practical File</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/syntax.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <div class="logo-box"><img src="assets/logo.svg" alt="College logo" width="64" height="64"></div>
+      <div>
+        <p class="college-name">Chitkara University</p>
+        <p class="college-sub">HTML Practical File</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="breadcrumb"><a href="index.html">&larr; Back to Home</a></p>
+    <p class="eyebrow">Practical 5 &middot; Lab 13–16</p>
+    <h1 class="page-title">CSS Text Formatting, Box Model and CSS Units</h1>
+
+    <section class="panel" id="aim">
+      <h2>Aim / Requirements</h2>
+        <p class="aim-text">Use CSS to apply text formatting, background colors, borders, padding, and margins to different webpage elements.</p>
+        <p class="aim-text">Illustrate the CSS box model by styling elements with borders and adjusting spacing.</p>
+        <p class="aim-text">Implement a variety of CSS units such as em, rem, %, and px to observe how different units impact design.</p>
+    </section>
+
+    <section class="panel" id="concepts">
+      <h2>Concepts Demonstrated</h2>
+      <ul class="file-list">
+        <li>Text formatting: font family, weight, style, decoration, transform, letter spacing, shadow and alignment</li>
+        <li>Background colours and gradients, border styles, padding and margin</li>
+        <li>Box model layers (content, padding, border, margin) and <code>box-sizing</code> (<code>content-box</code> and <code>border-box</code>)</li>
+        <li>Units: <code>px</code>, <code>em</code>, <code>rem</code> and <code>%</code></li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <a class="btn primary" href="demos/practical5/index.html" target="_blank" rel="noopener">&#9654; Run the Output</a>
+      <a class="btn" href="#source-code">View Source Code</a>
+      <a class="btn" href="index.html">Back to Home</a>
+    </div>
+
+    <section id="source-code">
+      <h2 class="section-title">Source Code</h2>
+      <p>Files of this practical (stored in <code>demos/practical5/</code>):</p>
+      <ul class="file-list">
+        <li><code>demos/practical5/index.html</code>: Complete practical page (HTML, CSS and JavaScript)</li>
+      </ul>
+      <p>Use the <strong>Copy code</strong> button on each block. Save the files with the same names and folders to run them independently.</p>
+
+      <h3>Complete practical page (HTML, CSS and JavaScript)</h3>
+      <div class="codeblock">
+  <div class="codeblock-head">
+    <span><span class="filename">demos/practical5/index.html</span><span class="lang">HTML</span></span>
+    <button class="copy-btn" type="button">Copy code</button>
+  </div>
+  <pre><code><span id="cb8-1"><span class="cp">&lt;!DOCTYPE html&gt;</span>
+</span><span id="cb8-2"><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span><span class="p">&gt;</span>
+</span><span id="cb8-3"><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="cb8-4">  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
+</span><span id="cb8-5">  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"viewport"</span> <span class="na">content</span><span class="o">=</span><span class="s">"width=device-width, initial-scale=1.0"</span><span class="p">&gt;</span>
+</span><span id="cb8-6">  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>CSS Text Formatting, Box Model and Units<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span><span id="cb8-7">
+</span><span id="cb8-8">  <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+</span><span id="cb8-9"><span class="w">    </span><span class="c">/* ---------- Page basics ---------- */</span>
+</span><span id="cb8-10"><span class="w">    </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-11"><span class="w">      </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">Arial</span><span class="p">,</span><span class="w"> </span><span class="n">Helvetica</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+</span><span id="cb8-12"><span class="w">      </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.6</span><span class="p">;</span>
+</span><span id="cb8-13"><span class="w">      </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="cb8-14"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#f4f6fa</span><span class="p">;</span>
+</span><span id="cb8-15"><span class="w">      </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1b1f27</span><span class="p">;</span>
+</span><span id="cb8-16"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-17"><span class="w">    </span><span class="nt">header</span><span class="o">,</span><span class="w"> </span><span class="nt">footer</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-18"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span>
+</span><span id="cb8-19"><span class="w">      </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+</span><span id="cb8-20"><span class="w">      </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+</span><span id="cb8-21"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-22"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-23"><span class="w">    </span><span class="nt">header</span><span class="w"> </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-24"><span class="w">    </span><span class="nt">main</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-25"><span class="w">      </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">900</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-26"><span class="w">      </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+</span><span id="cb8-27"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-28"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-29"><span class="w">    </span><span class="nt">section</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-30"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+</span><span id="cb8-31"><span class="w">      </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#d5dbe5</span><span class="p">;</span>
+</span><span id="cb8-32"><span class="w">      </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-33"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-34"><span class="w">      </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-35"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-36"><span class="w">    </span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-37"><span class="w">      </span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="cb8-38"><span class="w">      </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span>
+</span><span id="cb8-39"><span class="w">      </span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#b3202a</span><span class="p">;</span>
+</span><span id="cb8-40"><span class="w">      </span><span class="k">padding-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-41"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-42"><span class="w">    </span><span class="nt">code</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-43"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#eef1f6</span><span class="p">;</span>
+</span><span id="cb8-44"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-45"><span class="w">      </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-46"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-47">
+</span><span id="cb8-48"><span class="w">    </span><span class="c">/* =====================================================</span>
+</span><span id="cb8-49"><span class="c">       1. TEXT FORMATTING</span>
+</span><span id="cb8-50"><span class="c">       ===================================================== */</span>
+</span><span id="cb8-51"><span class="w">    </span><span class="p">.</span><span class="nc">t-serif</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">Georgia</span><span class="p">,</span><span class="w"> </span><span class="s2">"Times New Roman"</span><span class="p">,</span><span class="w"> </span><span class="kc">serif</span><span class="p">;</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-52"><span class="w">    </span><span class="p">.</span><span class="nc">t-bold</span><span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-53"><span class="w">    </span><span class="p">.</span><span class="nc">t-italic</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">font-style</span><span class="p">:</span><span class="w"> </span><span class="kc">italic</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-54"><span class="w">    </span><span class="p">.</span><span class="nc">t-underline</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">underline</span><span class="p">;</span><span class="w"> </span><span class="k">text-decoration-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#b3202a</span><span class="p">;</span><span class="w"> </span><span class="k">text-decoration-thickness</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-55"><span class="w">    </span><span class="p">.</span><span class="nc">t-upper</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="k">text-transform</span><span class="p">:</span><span class="w"> </span><span class="kc">uppercase</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-56"><span class="w">    </span><span class="p">.</span><span class="nc">t-spaced</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">letter-spacing</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-57"><span class="w">    </span><span class="p">.</span><span class="nc">t-shadow</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.6</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span><span class="w"> </span><span class="k">text-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">179</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-58"><span class="w">    </span><span class="p">.</span><span class="nc">t-center</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-59"><span class="w">    </span><span class="p">.</span><span class="nc">t-right</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">right</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-60"><span class="w">    </span><span class="p">.</span><span class="nc">t-justify</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">justify</span><span class="p">;</span><span class="w"> </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-61">
+</span><span id="cb8-62"><span class="w">    </span><span class="c">/* =====================================================</span>
+</span><span id="cb8-63"><span class="c">       2. BACKGROUNDS, BORDERS, PADDING AND MARGINS</span>
+</span><span id="cb8-64"><span class="c">       ===================================================== */</span>
+</span><span id="cb8-65"><span class="w">    </span><span class="p">.</span><span class="nc">demo-grid</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-66"><span class="w">      </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+</span><span id="cb8-67"><span class="w">      </span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+</span><span id="cb8-68"><span class="w">      </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-69"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-70"><span class="w">    </span><span class="p">.</span><span class="nc">demo-box</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-71"><span class="w">      </span><span class="k">flex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">200</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-72"><span class="w">      </span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-73"><span class="w">      </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+</span><span id="cb8-74"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-75"><span class="w">    </span><span class="p">.</span><span class="nc">bg-solid</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fde7e9</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-76"><span class="w">    </span><span class="p">.</span><span class="nc">bg-gradient</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-image</span><span class="p">:</span><span class="w"> </span><span class="nb">linear-gradient</span><span class="p">(</span><span class="mi">135</span><span class="kt">deg</span><span class="p">,</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">,</span><span class="w"> </span><span class="mh">#1d6fb8</span><span class="p">);</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-77"><span class="w">    </span><span class="p">.</span><span class="nc">b-solid</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-78"><span class="w">    </span><span class="p">.</span><span class="nc">b-dashed</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="kc">dashed</span><span class="w"> </span><span class="mh">#b3202a</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-79"><span class="w">    </span><span class="p">.</span><span class="nc">b-dotted</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="kc">dotted</span><span class="w"> </span><span class="mh">#2e7d32</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-80"><span class="w">    </span><span class="p">.</span><span class="nc">b-double</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="kc">double</span><span class="w"> </span><span class="mh">#6a1b9a</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-81"><span class="w">    </span><span class="p">.</span><span class="nc">b-rounded</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span><span class="w"> </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-82"><span class="w">    </span><span class="p">.</span><span class="nc">b-sides</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#b3202a</span><span class="p">;</span><span class="w"> </span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-83">
+</span><span id="cb8-84"><span class="w">    </span><span class="p">.</span><span class="nc">spacing-area</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-85"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#e3edf9</span><span class="p">;</span>
+</span><span id="cb8-86"><span class="w">      </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#8a97ab</span><span class="p">;</span>
+</span><span id="cb8-87"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-88"><span class="w">    </span><span class="p">.</span><span class="nc">pad-small</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span><span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffe0b2</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-89"><span class="w">    </span><span class="p">.</span><span class="nc">pad-large</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">28</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffe0b2</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-90"><span class="w">    </span><span class="p">.</span><span class="nc">margin-big</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#c8e6c9</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">60</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-91">
+</span><span id="cb8-92"><span class="w">    </span><span class="c">/* =====================================================</span>
+</span><span id="cb8-93"><span class="c">       3. BOX MODEL</span>
+</span><span id="cb8-94"><span class="c">       ===================================================== */</span>
+</span><span id="cb8-95"><span class="w">    </span><span class="p">.</span><span class="nc">bm-margin</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-96"><span class="w">      </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">flow</span><span class="o">-</span><span class="n">root</span><span class="p">;</span><span class="w">               </span><span class="c">/* keeps the child's margin inside this box */</span>
+</span><span id="cb8-97"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffcc80</span><span class="p">;</span><span class="w">        </span><span class="c">/* orange = margin area */</span>
+</span><span id="cb8-98"><span class="w">      </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">420</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-99"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-100"><span class="w">    </span><span class="p">.</span><span class="nc">bm-element</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-101"><span class="w">      </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="kt">px</span><span class="p">;</span><span class="w">                     </span><span class="c">/* margin  */</span>
+</span><span id="cb8-102"><span class="w">      </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span><span class="w">       </span><span class="c">/* border  */</span>
+</span><span id="cb8-103"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span><span class="w">                    </span><span class="c">/* padding */</span>
+</span><span id="cb8-104"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#a5d6a7</span><span class="p">;</span><span class="w">        </span><span class="c">/* green = padding area */</span>
+</span><span id="cb8-105"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-106"><span class="w">    </span><span class="p">.</span><span class="nc">bm-content</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-107"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#90caf9</span><span class="p">;</span><span class="w">        </span><span class="c">/* blue = content area */</span>
+</span><span id="cb8-108"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-109"><span class="w">      </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+</span><span id="cb8-110"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-111"><span class="w">    </span><span class="p">.</span><span class="nc">bm-compare</span><span class="w"> </span><span class="p">.</span><span class="nc">bm-box</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-112"><span class="w">      </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-113"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-114"><span class="w">      </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span>
+</span><span id="cb8-115"><span class="w">      </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-116"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#e3edf9</span><span class="p">;</span>
+</span><span id="cb8-117"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-118"><span class="w">    </span><span class="p">.</span><span class="nc">content-box-demo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">content-box</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c">/* width = content only      */</span>
+</span><span id="cb8-119"><span class="w">    </span><span class="p">.</span><span class="nc">border-box-demo</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c">/* width = content + padding + border */</span>
+</span><span id="cb8-120"><span class="w">    </span><span class="p">.</span><span class="nc">legend</span><span class="w"> </span><span class="nt">span</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-121"><span class="w">      </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+</span><span id="cb8-122"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-123"><span class="w">      </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="cb8-124"><span class="w">      </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-125"><span class="w">      </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9</span><span class="kt">rem</span><span class="p">;</span>
+</span><span id="cb8-126"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-127">
+</span><span id="cb8-128"><span class="w">    </span><span class="c">/* =====================================================</span>
+</span><span id="cb8-129"><span class="c">       4. CSS UNITS: px, em, rem and %</span>
+</span><span id="cb8-130"><span class="c">       ===================================================== */</span>
+</span><span id="cb8-131"><span class="w">    </span><span class="p">.</span><span class="nc">u-px</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c">/* fixed size in pixels                         */</span>
+</span><span id="cb8-132"><span class="w">    </span><span class="p">.</span><span class="nc">u-rem</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.25</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c">/* 1.25 x the root font-size (16px) = 20px      */</span>
+</span><span id="cb8-133"><span class="w">    </span><span class="p">.</span><span class="nc">u-parent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#eef1f6</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="kt">em</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-134"><span class="w">    </span><span class="p">.</span><span class="nc">u-em</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.25</span><span class="kt">em</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c">/* 1.25 x the PARENT font-size (24px) = 30px */</span>
+</span><span id="cb8-135"><span class="w">    </span><span class="p">.</span><span class="nc">u-em-pad</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">em</span><span class="p">;</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffe0b2</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="kt">em</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c">/* 1em = this element's font-size */</span>
+</span><span id="cb8-136">
+</span><span id="cb8-137"><span class="w">    </span><span class="p">.</span><span class="nc">resize-box</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-138"><span class="w">      </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="kc">dashed</span><span class="w"> </span><span class="mh">#0b2545</span><span class="p">;</span>
+</span><span id="cb8-139"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-140"><span class="w">      </span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+</span><span id="cb8-141"><span class="w">      </span><span class="k">resize</span><span class="p">:</span><span class="w"> </span><span class="kc">horizontal</span><span class="p">;</span><span class="w">               </span><span class="c">/* drag the corner of this box to resize it */</span>
+</span><span id="cb8-142"><span class="w">      </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+</span><span id="cb8-143"><span class="w">      </span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-144"><span class="w">      </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+</span><span id="cb8-145"><span class="w">      </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+</span><span id="cb8-146"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-147"><span class="w">    </span><span class="p">.</span><span class="nc">bar</span><span class="w"> </span><span class="p">{</span>
+</span><span id="cb8-148"><span class="w">      </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1d6fb8</span><span class="p">;</span>
+</span><span id="cb8-149"><span class="w">      </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+</span><span id="cb8-150"><span class="w">      </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="cb8-151"><span class="w">      </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="cb8-152"><span class="w">      </span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">nowrap</span><span class="p">;</span>
+</span><span id="cb8-153"><span class="w">      </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+</span><span id="cb8-154"><span class="w">    </span><span class="p">}</span>
+</span><span id="cb8-155"><span class="w">    </span><span class="p">.</span><span class="nc">w-25</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="kt">%</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-156"><span class="w">    </span><span class="p">.</span><span class="nc">w-50</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="kt">%</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-157"><span class="w">    </span><span class="p">.</span><span class="nc">w-75</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">75</span><span class="kt">%</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-158"><span class="w">    </span><span class="p">.</span><span class="nc">w-px</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#b3202a</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="cb8-159"><span class="w">  </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+</span><span id="cb8-160"><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="cb8-161"><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="cb8-162">
+</span><span id="cb8-163">  <span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+</span><span id="cb8-164">    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>CSS Text Formatting, Box Model and Units<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+</span><span id="cb8-165">    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Practical demonstration of text styles, colours, borders, spacing and units<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-166">  <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+</span><span id="cb8-167">
+</span><span id="cb8-168">  <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+</span><span id="cb8-169">
+</span><span id="cb8-170">    <span class="cm">&lt;!-- ============ 1. TEXT FORMATTING ============ --&gt;</span>
+</span><span id="cb8-171">    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">"text-formatting"</span><span class="p">&gt;</span>
+</span><span id="cb8-172">      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>1. Text Formatting<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+</span><span id="cb8-173">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-serif"</span><span class="p">&gt;</span>Font family: Georgia (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>font-family<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span> and <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>font-size<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-174">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-bold"</span><span class="p">&gt;</span>Bold text (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>font-weight: 700<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-175">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-italic"</span><span class="p">&gt;</span>Italic text (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>font-style: italic<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-176">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-underline"</span><span class="p">&gt;</span>Underlined text with a coloured line (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>text-decoration<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-177">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-upper"</span><span class="p">&gt;</span>Uppercase text (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>text-transform: uppercase<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-178">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-spaced"</span><span class="p">&gt;</span>Letter spacing (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>letter-spacing: 4px<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-179">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-shadow"</span><span class="p">&gt;</span>Text shadow (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>text-shadow<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-180">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-center"</span><span class="p">&gt;</span>Centre aligned text (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>text-align: center<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-181">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-right"</span><span class="p">&gt;</span>Right aligned text (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>text-align: right<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-182">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"t-justify"</span><span class="p">&gt;</span>
+</span><span id="cb8-183">        Justified text with a larger line height (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>text-align: justify<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span> and
+</span><span id="cb8-184">        <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>line-height: 2<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>). CSS lets a developer control the size, weight, style,
+</span><span id="cb8-185">        colour, spacing and alignment of every piece of text on a web page.
+</span><span id="cb8-186">      <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-187">    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+</span><span id="cb8-188">
+</span><span id="cb8-189">    <span class="cm">&lt;!-- ============ 2. BACKGROUNDS, BORDERS, PADDING, MARGINS ============ --&gt;</span>
+</span><span id="cb8-190">    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">"backgrounds-borders"</span><span class="p">&gt;</span>
+</span><span id="cb8-191">      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>2. Background Colours, Borders, Padding and Margins<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+</span><span id="cb8-192">
+</span><span id="cb8-193">      <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Backgrounds and borders<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+</span><span id="cb8-194">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-grid"</span><span class="p">&gt;</span>
+</span><span id="cb8-195">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box bg-solid"</span><span class="p">&gt;</span>Solid background colour<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-196">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box bg-gradient"</span><span class="p">&gt;</span>Gradient background<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-197">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box b-solid"</span><span class="p">&gt;</span>Solid border<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-198">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box b-dashed"</span><span class="p">&gt;</span>Dashed border<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-199">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box b-dotted"</span><span class="p">&gt;</span>Dotted border<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-200">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box b-double"</span><span class="p">&gt;</span>Double border<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-201">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box b-rounded"</span><span class="p">&gt;</span>Rounded border (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>border-radius<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>)<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-202">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"demo-box b-sides"</span><span class="p">&gt;</span>Different border on each side<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-203">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-204">
+</span><span id="cb8-205">      <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Padding and margin<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+</span><span id="cb8-206">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"spacing-area"</span><span class="p">&gt;</span>
+</span><span id="cb8-207">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"pad-small"</span><span class="p">&gt;</span>Small padding (4px) and margin (10px)<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-208">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"pad-large"</span><span class="p">&gt;</span>Large padding (28px) and margin (10px)<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-209">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"margin-big"</span><span class="p">&gt;</span>Large left margin (60px)<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-210">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-211">    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+</span><span id="cb8-212">
+</span><span id="cb8-213">    <span class="cm">&lt;!-- ============ 3. BOX MODEL ============ --&gt;</span>
+</span><span id="cb8-214">    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">"box-model"</span><span class="p">&gt;</span>
+</span><span id="cb8-215">      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>3. The CSS Box Model<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+</span><span id="cb8-216">      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Every element is a box made of four layers: content, padding, border and margin.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-217">
+</span><span id="cb8-218">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"legend"</span><span class="p">&gt;</span>
+</span><span id="cb8-219">        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">style</span><span class="o">=</span><span class="s">"background-color:#90caf9;"</span><span class="p">&gt;</span>Content<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span><span id="cb8-220">        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">style</span><span class="o">=</span><span class="s">"background-color:#a5d6a7;"</span><span class="p">&gt;</span>Padding (20px)<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span><span id="cb8-221">        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">style</span><span class="o">=</span><span class="s">"background-color:#0b2545; color:#ffffff;"</span><span class="p">&gt;</span>Border (10px)<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span><span id="cb8-222">        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">style</span><span class="o">=</span><span class="s">"background-color:#ffcc80;"</span><span class="p">&gt;</span>Margin (25px)<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span><span id="cb8-223">      <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-224">
+</span><span id="cb8-225">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bm-margin"</span><span class="p">&gt;</span>
+</span><span id="cb8-226">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bm-element"</span><span class="p">&gt;</span>
+</span><span id="cb8-227">          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bm-content"</span><span class="p">&gt;</span>Content area<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-228">        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-229">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-230">
+</span><span id="cb8-231">      <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>content-box and border-box<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+</span><span id="cb8-232">      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-233">        Both boxes below have <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>width: 240px<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>, <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>padding: 15px<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span> and
+</span><span id="cb8-234">        <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>border: 5px<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>. Only the <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>box-sizing<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span> value is different.
+</span><span id="cb8-235">      <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-236">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bm-compare"</span><span class="p">&gt;</span>
+</span><span id="cb8-237">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bm-box content-box-demo"</span> <span class="na">id</span><span class="o">=</span><span class="s">"box-a"</span><span class="p">&gt;</span>box-sizing: content-box<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-238">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bm-box border-box-demo"</span> <span class="na">id</span><span class="o">=</span><span class="s">"box-b"</span><span class="p">&gt;</span>box-sizing: border-box<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-239">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-240">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"bm-output"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-241">    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+</span><span id="cb8-242">
+</span><span id="cb8-243">    <span class="cm">&lt;!-- ============ 4. CSS UNITS ============ --&gt;</span>
+</span><span id="cb8-244">    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">"css-units"</span><span class="p">&gt;</span>
+</span><span id="cb8-245">      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>4. CSS Units: px, em, rem and %<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+</span><span id="cb8-246">
+</span><span id="cb8-247">      <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Font size units<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+</span><span id="cb8-248">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"u-px"</span><span class="p">&gt;</span>20px: a fixed size that never changes with the parent.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-249">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"u-rem"</span><span class="p">&gt;</span>1.25rem: relative to the root (html) font size, so it equals 20px here.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-250">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"u-parent"</span><span class="p">&gt;</span>
+</span><span id="cb8-251">        Parent font size: 24px
+</span><span id="cb8-252">        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"u-em"</span><span class="p">&gt;</span>1.25em: relative to the parent font size, so it equals 30px here.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-253">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-254">
+</span><span id="cb8-255">      <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>The em unit for spacing<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+</span><span id="cb8-256">      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"u-em-pad"</span><span class="p">&gt;</span>This box has <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>padding: 1em<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>, so the padding grows with the font size of the box.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-257">
+</span><span id="cb8-258">      <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Percentage and pixel widths<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+</span><span id="cb8-259">      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-260">        Drag the bottom-right corner of the dashed box (on a computer) or resize the
+</span><span id="cb8-261">        browser window. The % bars change with their container, while the 300px bar
+</span><span id="cb8-262">        stays fixed.
+</span><span id="cb8-263">      <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-264">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"resize-box"</span><span class="p">&gt;</span>
+</span><span id="cb8-265">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bar w-25"</span><span class="p">&gt;</span>width: 25%<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-266">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bar w-50"</span><span class="p">&gt;</span>width: 50%<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-267">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bar w-75"</span><span class="p">&gt;</span>width: 75%<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-268">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"bar w-px"</span><span class="p">&gt;</span>width: 300px (fixed)<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-269">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span><span id="cb8-270">    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+</span><span id="cb8-271">
+</span><span id="cb8-272">  <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
+</span><span id="cb8-273">
+</span><span id="cb8-274">  <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span>
+</span><span id="cb8-275">    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="ni">&amp;copy;</span> 2026 Gautam Manchanda | HTML Practical File<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="cb8-276">  <span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+</span><span id="cb8-277">
+</span><span id="cb8-278">  <span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="cb8-279"><span class="w">    </span><span class="c1">// Reads the real rendered width of the two boxes and shows it on the page.</span>
+</span><span id="cb8-280"><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">boxA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"box-a"</span><span class="p">).</span><span class="nx">offsetWidth</span><span class="p">;</span>
+</span><span id="cb8-281"><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">boxB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"box-b"</span><span class="p">).</span><span class="nx">offsetWidth</span><span class="p">;</span>
+</span><span id="cb8-282">
+</span><span id="cb8-283"><span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"bm-output"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span>
+</span><span id="cb8-284"><span class="w">      </span><span class="s2">"Rendered width of the content-box element: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">boxA</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"px (240 + 2 x 15 padding + 2 x 5 border). "</span><span class="w"> </span><span class="o">+</span>
+</span><span id="cb8-285"><span class="w">      </span><span class="s2">"Rendered width of the border-box element: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">boxB</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"px (the 240px includes padding and border)."</span><span class="p">;</span>
+</span><span id="cb8-286"><span class="w">  </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="cb8-287">
+</span><span id="cb8-288"><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="cb8-289"><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></code></pre>
+</div>
+
+    </section>
+
+    <section class="panel" id="how-to-run">
+      <h2>How to Run Independently</h2>
+      <ol class="steps">
+        <li>Open the folder <code>demos/practical5/</code> of this project.</li>
+        <li>Double-click <code>index.html</code> to open it in any web browser.</li>
+        <li>Keep all files of the practical in the same folders, because the page loads them by relative path.</li>
+      </ol>
+      <p>No installation or server is needed.</p>
+    </section>
+
+    <div class="actions">
+      <a class="btn" href="index.html">&larr; Back to Home</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Gautam Manchanda</strong> &middot; Roll Number: 2610998548</p>
+    <p>Practical 5 &middot; HTML Practical File &middot; <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
