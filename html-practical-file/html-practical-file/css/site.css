@@ -1,0 +1,334 @@
+/* =====================================================
+   HTML Practical File: shared stylesheet
+   Used by index.html and practical2.html to practical8.html
+   ===================================================== */
+
+:root {
+  --navy: #0b2545;
+  --navy-dark: #071a31;
+  --crimson: #b3202a;
+  --crimson-dark: #8c1920;
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --border: #d5dbe5;
+  --text: #1b1f27;
+  --muted: #5a6475;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- Header band ---------- */
+.site-header {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  color: #ffffff;
+  border-bottom: 5px solid var(--crimson);
+}
+.site-header .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo-box {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-box img { width: 100%; height: 100%; object-fit: contain; }
+.college-name { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
+.college-sub  { margin: 0; font-size: 0.9rem; color: #c9d6ea; }
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* ---------- Homepage ---------- */
+.hero { text-align: center; padding: 30px 0 10px; }
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 2.4rem;
+  color: var(--navy);
+}
+.hero p { margin: 0; color: var(--muted); }
+
+.student-card {
+  max-width: 640px;
+  margin: 24px auto 34px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--crimson);
+  border-radius: 10px;
+  padding: 16px 22px;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.08);
+}
+.student-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--crimson);
+}
+.student-card dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+}
+.student-card dt { font-weight: 600; color: var(--muted); }
+.student-card dd { margin: 0; font-weight: 700; color: var(--navy); }
+
+.section-title {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+  color: var(--navy);
+  border-bottom: 2px solid var(--crimson);
+  padding-bottom: 6px;
+}
+
+.practical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.practical-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(11, 37, 69, 0.07);
+  transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+}
+.practical-card:hover,
+.practical-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(11, 37, 69, 0.18);
+  border-top-color: var(--crimson);
+}
+.practical-card:focus-visible { outline: 3px solid #ffb300; outline-offset: 3px; }
+.practical-card .label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.practical-card .topic {
+  flex: 1 1 auto;
+  margin: 8px 0 12px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.practical-card .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.practical-card .lab { color: var(--muted); }
+.practical-card .open { color: var(--crimson); }
+.practical-card.pdf { border-top-color: var(--crimson); }
+.practical-card.pdf:hover { border-top-color: var(--navy); }
+
+/* ---------- Practical pages ---------- */
+.breadcrumb { margin: 0 0 6px; }
+.eyebrow {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+.page-title {
+  margin: 4px 0 18px;
+  font-size: 2rem;
+  line-height: 1.25;
+  color: var(--navy);
+}
+.panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 22px;
+  margin-bottom: 22px;
+}
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+.panel h3 { color: var(--navy); }
+.aim-text {
+  margin: 0;
+  padding: 10px 16px;
+  background-color: #f4f6fa;
+  border-left: 5px solid var(--navy);
+  border-radius: 4px;
+}
+.aim-text + .aim-text { margin-top: 10px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 2px solid var(--navy);
+  background-color: #ffffff;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn:hover { background-color: var(--navy); color: #ffffff; }
+.btn.primary { background-color: var(--crimson); border-color: var(--crimson); color: #ffffff; }
+.btn.primary:hover { background-color: var(--crimson-dark); border-color: var(--crimson-dark); }
+
+a { color: #1565c0; }
+.file-list { margin: 0; padding-left: 20px; }
+.file-list code, .panel code, .steps code {
+  background-color: #eef1f6;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+.steps li { margin-bottom: 6px; }
+
+/* ---------- Code blocks ---------- */
+.codeblock {
+  margin: 0 0 22px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1f2a3d;
+  background-color: #1e1f29;
+}
+.codeblock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: #11192a;
+  color: #dbe6f7;
+  font-size: 0.9rem;
+}
+.codeblock-head .filename { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+.codeblock-head .lang {
+  margin-left: 10px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: #2a3a57;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.copy-btn {
+  padding: 4px 14px;
+  border: 1px solid #5d7096;
+  border-radius: 5px;
+  background-color: transparent;
+  color: #dbe6f7;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.copy-btn:hover { background-color: #2a3a57; }
+.copy-btn.copied { background-color: #2e7d32; border-color: #2e7d32; color: #ffffff; }
+
+.codeblock pre {
+  margin: 0;
+  padding: 14px 0;
+  overflow-x: auto;
+  background-color: #1e1f29;
+  color: #f8f8f2;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+.codeblock code {
+  display: block;
+  min-width: max-content;
+  padding-right: 18px;
+  counter-reset: line;
+  font-family: inherit;
+}
+/* Line numbers are drawn with CSS, so they are NOT copied with the code */
+.codeblock code > span { counter-increment: line; }
+.codeblock code > span::before {
+  content: counter(line);
+  display: inline-block;
+  width: 3.2em;
+  margin-right: 1em;
+  padding-right: 0.8em;
+  text-align: right;
+  color: #6b7a99;
+  border-right: 1px solid #333a4d;
+  user-select: none;
+}
+
+details.support { margin-bottom: 22px; }
+details.support > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 8px 0;
+}
+details.support .codeblock { margin-top: 6px; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: var(--navy);
+  color: #c9d6ea;
+  text-align: center;
+  padding: 18px 20px;
+  font-size: 0.92rem;
+  border-top: 5px solid var(--crimson);
+}
+.site-footer p { margin: 2px 0; }
+.site-footer strong { color: #ffffff; }
+.site-footer a { color: #ffb4b8; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .page-title { font-size: 1.5rem; }
+  .college-name { font-size: 1.1rem; }
+  .student-card dl { grid-template-columns: 1fr; gap: 0; }
+  .student-card dd { margin-bottom: 8px; }
+  .codeblock pre { font-size: 0.8rem; }
+  .actions .btn { flex: 1 1 100%; text-align: center; }
+}

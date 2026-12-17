@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO meta tags -->
+  <title>Contact Us and Product Listing | Campus Gadget Store</title>
+  <meta name="description" content="A contact form with different input types and a product listing table, built with HTML5.">
+  <meta name="keywords" content="HTML form, contact form, HTML table, product listing, favicon, meta tags">
+  <meta name="author" content="Gautam Manchanda">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b2545">
+
+  <!-- Open Graph meta tags (used when the page is shared on social media) -->
+  <meta property="og:title" content="Contact Us and Product Listing">
+  <meta property="og:description" content="A contact form and a product listing table built with HTML5.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon: the small icon shown in the browser tab -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      background-color: #f4f6fa;
+      color: #1b1f27;
+    }
+    header, footer {
+      background-color: #0b2545;
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 12px;
+    }
+    header h1 { margin: 0; }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    section {
+      background-color: #ffffff;
+      border: 1px solid #d5dbe5;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #0b2545;
+      border-bottom: 2px solid #b3202a;
+      padding-bottom: 4px;
+    }
+
+    /* ---------- Form styling ---------- */
+    .form-row { margin-bottom: 14px; }
+    label { font-weight: bold; }
+    fieldset {
+      border: 1px solid #b8c2d1;
+      border-radius: 6px;
+      margin: 0 0 14px 0;
+    }
+    fieldset label { font-weight: normal; margin-right: 14px; }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 480px;
+      padding: 8px;
+      border: 1px solid #8a97ab;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #0b2545;
+      color: #ffffff;
+    }
+    button[type="reset"] { background-color: #6b7686; }
+    #form-message {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: #e8f5e9;
+      border-left: 4px solid #2e7d32;
+    }
+
+    /* ---------- Table styling: borders, cell spacing and alignment ---------- */
+    .table-wrap { overflow-x: auto; }
+    .product-table {
+      width: 100%;
+      border: 2px solid #0b2545;
+      border-collapse: separate;   /* needed so that border-spacing is applied */
+      border-spacing: 8px;         /* cell spacing: the gap between cells */
+    }
+    .product-table caption {
+      caption-side: top;
+      font-weight: bold;
+      padding-bottom: 6px;
+    }
+    .product-table th,
+    .product-table td {
+      border: 1px solid #0b2545;
+      padding: 10px 12px;
+    }
+    .product-table th {
+      background-color: #0b2545;
+      color: #ffffff;
+      text-align: center;
+    }
+    .product-table .text   { text-align: left; }    /* names are left aligned     */
+    .product-table .center { text-align: center; }  /* serial no. and category    */
+    .product-table .number { text-align: right; }   /* prices and stock are right */
+    .product-table tfoot td { background-color: #e3edf9; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Campus Gadget Store</h1>
+    <p>Contact us and browse our product list</p>
+  </header>
+
+  <main>
+
+    <!-- ===================== CONTACT FORM ===================== -->
+    <section id="contact">
+      <h2>Contact Form</h2>
+
+      <form id="contact-form" action="#" method="post">
+
+        <!-- Text fields -->
+        <div class="form-row">
+          <label for="fullname">Full Name</label><br>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email Address</label><br>
+          <input type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Phone Number</label><br>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+        </div>
+
+        <!-- Radio buttons: only one option can be selected -->
+        <fieldset>
+          <legend>Preferred Contact Method</legend>
+          <label><input type="radio" name="contact-method" value="email" checked> Email</label>
+          <label><input type="radio" name="contact-method" value="phone"> Phone</label>
+          <label><input type="radio" name="contact-method" value="whatsapp"> WhatsApp</label>
+        </fieldset>
+
+        <!-- Checkboxes: more than one option can be selected -->
+        <fieldset>
+          <legend>Topics of Interest</legend>
+          <label><input type="checkbox" name="topics" value="products"> Products</label>
+          <label><input type="checkbox" name="topics" value="offers"> Offers</label>
+          <label><input type="checkbox" name="topics" value="support"> Support</label>
+          <label><input type="checkbox" name="topics" value="feedback"> Feedback</label>
+        </fieldset>
+
+        <!-- Dropdown selection -->
+        <div class="form-row">
+          <label for="department">Department</label><br>
+          <select id="department" name="department" required>
+            <option value="">-- Select a department --</option>
+            <option value="sales">Sales</option>
+            <option value="support">Technical Support</option>
+            <option value="billing">Billing</option>
+            <option value="general">General Enquiry</option>
+          </select>
+        </div>
+
+        <!-- Text area -->
+        <div class="form-row">
+          <label for="message">Message</label><br>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+        <button type="reset">Clear Form</button>
+      </form>
+
+      <p id="form-message" hidden></p>
+    </section>
+
+    <!-- ===================== PRODUCT LISTING ===================== -->
+    <section id="products">
+      <h2>Product Listing</h2>
+
+      <div class="table-wrap">
+        <table class="product-table">
+          <caption>Available products and stock</caption>
+          <thead>
+            <tr>
+              <th scope="col">S.No.</th>
+              <th scope="col">Product Name</th>
+              <th scope="col">Category</th>
+              <th scope="col">Price (&#8377;)</th>
+              <th scope="col">Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="center">1</td>
+              <td class="text">Wireless Mouse</td>
+              <td class="center">Accessories</td>
+              <td class="number">599</td>
+              <td class="number">45</td>
+            </tr>
+            <tr>
+              <td class="center">2</td>
+              <td class="text">Mechanical Keyboard</td>
+              <td class="center">Accessories</td>
+              <td class="number">2,499</td>
+              <td class="number">18</td>
+            </tr>
+            <tr>
+              <td class="center">3</td>
+              <td class="text">USB-C Hub (7-in-1)</td>
+              <td class="center">Accessories</td>
+              <td class="number">1,299</td>
+              <td class="number">30</td>
+            </tr>
+            <tr>
+              <td class="center">4</td>
+              <td class="text">27-inch Monitor</td>
+              <td class="center">Displays</td>
+              <td class="number">12,999</td>
+              <td class="number">8</td>
+            </tr>
+            <tr>
+              <td class="center">5</td>
+              <td class="text">Laptop Stand</td>
+              <td class="center">Accessories</td>
+              <td class="number">899</td>
+              <td class="number">52</td>
+            </tr>
+            <tr>
+              <td class="center">6</td>
+              <td class="text">Noise-Cancelling Headphones</td>
+              <td class="center">Audio</td>
+              <td class="number">4,999</td>
+              <td class="number">14</td>
+            </tr>
+            <tr>
+              <td class="center">7</td>
+              <td class="text">Full HD Webcam</td>
+              <td class="center">Cameras</td>
+              <td class="number">1,799</td>
+              <td class="number">0</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="number">Total items in stock</td>
+              <td class="number">167</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Gautam Manchanda | HTML Practical File</p>
+  </footer>
+
+  <script>
+    // Shows a confirmation message when the form is submitted.
+    // No data is sent anywhere: this page has no server.
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var name = document.getElementById("fullname").value;
+      var messageBox = document.getElementById("form-message");
+
+      messageBox.textContent = "Thank you, " + name + "! Your message has been received.";
+      messageBox.hidden = false;
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

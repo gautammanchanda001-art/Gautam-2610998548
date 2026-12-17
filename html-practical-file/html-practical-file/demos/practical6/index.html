@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport meta tag: makes the page scale correctly on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navigation Bar with Flexbox</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      background-color: #f4f6fa;
+      color: #1b1f27;
+    }
+
+    /* =====================================================
+       NAVIGATION BAR (mobile-first, built with Flexbox)
+       ===================================================== */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;   /* brand on the left, menu on the right */
+      align-items: center;              /* vertically centres the items         */
+      background-color: #0b2545;
+      padding: 12px 20px;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      border-radius: 4px;
+      font-size: 1.4rem;
+      padding: 2px 12px;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      display: none;                    /* hidden on mobile until the button is pressed */
+      flex-direction: column;
+    }
+    .nav-menu.open { display: flex; }
+
+    .nav-menu a {
+      display: block;
+      padding: 12px 0;
+      color: #ffffff;
+      text-decoration: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .nav-menu a:hover,
+    .nav-menu a:focus { color: #ffb4b8; }
+
+    /* =====================================================
+       PAGE CONTENT
+       ===================================================== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;          /* centres vertically   */
+      align-items: center;              /* centres horizontally */
+      text-align: center;
+      min-height: 40vh;                 /* min-height: never shorter than 40% of the screen */
+      padding: 32px 16px;
+      background-color: #e3edf9;
+    }
+    .hero h1 { margin: 0 0 8px 0; font-size: 2rem; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;                /* max-width: never wider than 1100px */
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .card {
+      flex: 1 1 260px;                  /* grow, shrink, start at 260px */
+      min-width: 240px;                 /* min-width: never narrower than 240px */
+      max-width: 360px;                 /* max-width: never wider than 360px    */
+      background-color: #ffffff;
+      border: 1px solid #d5dbe5;
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    .card h3 { margin-top: 0; color: #0b2545; }
+
+    /* Shows which layout is active. The text is changed by the media queries below. */
+    .breakpoint::after { content: "Mobile layout (below 768px)"; }
+
+    footer {
+      background-color: #0b2545;
+      color: #ffffff;
+      padding: 16px 20px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-inner p { margin: 0; }
+
+    /* =====================================================
+       MEDIA QUERIES
+       ===================================================== */
+
+    /* Tablet and larger: the menu is shown in one row and the toggle button is hidden */
+    @media (min-width: 768px) {
+      .nav-toggle { display: none; }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        width: auto;
+        gap: 24px;
+      }
+      .nav-menu a { border-top: none; padding: 6px 0; }
+
+      .hero h1 { font-size: 2.6rem; }
+      .breakpoint::after { content: "Tablet layout (768px to 991px)"; }
+    }
+
+    /* Desktop */
+    @media (min-width: 992px) {
+      .hero { min-height: 50vh; }
+      .breakpoint::after { content: "Desktop layout (992px and above)"; }
+    }
+
+    /* Very small phones: smaller heading and stacked footer */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.6rem; }
+      .footer-inner {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="brand" href="#home">MyWebsite</a>
+
+      <!-- Menu button: visible only on small screens -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">&#9776;</button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Responsive Layout with Flexbox</h1>
+      <p>Resize the browser window to see the navigation bar and the cards adapt.</p>
+      <p><strong>Current layout:</strong> <span class="breakpoint"></span></p>
+    </section>
+
+    <div class="container">
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          This page uses Flexbox for the navigation bar and the cards, media queries
+          for the different screen sizes and the viewport meta tag for mobile devices.
+        </p>
+      </section>
+
+      <section id="services">
+        <h2>Services</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Flexbox Navbar</h3>
+            <p>Uses <code>justify-content</code> and <code>align-items</code> to place the logo and the links.</p>
+          </article>
+          <article class="card">
+            <h3>Media Queries</h3>
+            <p>The layout changes at 768px and 992px, and again below 480px.</p>
+          </article>
+          <article class="card">
+            <h3>Flexible Widths</h3>
+            <p>The cards use <code>min-width</code> and <code>max-width</code> so they never become too small or too wide.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: student@example.com</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Gautam Manchanda</p>
+      <p>HTML Practical File</p>
+    </div>
+  </footer>
+
+  <script>
+    // Opens and closes the menu on small screens
+    var toggleButton = document.getElementById("nav-toggle");
+    var menu = document.getElementById("nav-menu");
+
+    toggleButton.addEventListener("click", function () {
+      var isOpen = menu.classList.toggle("open");
+      toggleButton.setAttribute("aria-expanded", isOpen);
+    });
+  </script>
+
+</body>
+</html>

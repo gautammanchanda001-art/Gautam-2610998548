@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styled Blog Page: Inline, Internal and External CSS</title>
+
+  <!-- EXTERNAL CSS: the rules are stored in a separate file (style.css) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- INTERNAL CSS: the rules are written inside the page, after the external link -->
+  <style>
+    /* Same selector and same specificity as the external .same-level rule.
+       Because this rule appears LATER in the source, it wins (orange). */
+    .same-level {
+      color: #ef6c00;
+    }
+
+    /* Rules that exist only in the internal stylesheet */
+    .internal-only {
+      background-color: #e8f5e9;
+      border: 1px dashed #2e7d32;
+      padding: 6px 10px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- ID selector: #site-title is styled in style.css -->
+    <h1 id="site-title">My Styled Blog</h1>
+    <p style="color: #ffffff;">A blog page formatted with inline, internal and external CSS</p>
+  </header>
+
+  <main>
+
+    <!-- Class selector: .post, .post-meta and .tag are styled in style.css -->
+    <article class="post">
+      <h2>Controlling Presentation with CSS</h2>
+      <p class="post-meta">Posted on 17 December 2026 by Gautam Manchanda</p>
+      <p>
+        <span class="tag">CSS</span>
+        <span class="tag">Selectors</span>
+        <span class="tag">Specificity</span>
+      </p>
+      <p>
+        CSS separates the <strong>content</strong> of a page (HTML) from its
+        <strong>presentation</strong> (colours, fonts, spacing and layout). A
+        single external stylesheet can format every page of a website.
+      </p>
+
+      <h3>Three Ways to Add CSS</h3>
+      <ol>
+        <li><strong>Inline CSS</strong>: the <code>style</code> attribute of one element.</li>
+        <li><strong>Internal CSS</strong>: a <code>&lt;style&gt;</code> block in the <code>&lt;head&gt;</code>.</li>
+        <li><strong>External CSS</strong>: a separate <code>.css</code> file linked with <code>&lt;link&gt;</code>.</li>
+      </ol>
+
+      <p class="note">
+        Tip: external CSS is the best choice for real websites because one file
+        controls many pages.
+      </p>
+      <p class="internal-only">This paragraph is styled only by the internal stylesheet.</p>
+    </article>
+
+    <!-- ID selector: #specificity-demo -->
+    <section class="post" id="specificity-demo">
+      <h2>CSS Rule Precedence and Specificity Demo</h2>
+      <p>
+        Every line below uses a different kind of rule. The colour of the text
+        shows which rule won.
+      </p>
+
+      <!-- Case 1: element selector only -->
+      <p>1. Element selector <code>p</code> (external CSS): dark grey text.</p>
+
+      <!-- Case 2: class beats element -->
+      <p class="rule-class">2. Class selector <code>.rule-class</code> beats the element selector: blue text.</p>
+
+      <!-- Case 3: ID beats class -->
+      <p class="rule-class" id="rule-id">3. ID selector <code>#rule-id</code> beats the class selector: red text.</p>
+
+      <!-- Case 4: inline beats ID -->
+      <p class="rule-class" id="rule-id-inline" style="color: #2e7d32;">4. Inline style beats the ID selector: green text.</p>
+
+      <!-- Case 5: same specificity, the later rule wins -->
+      <p class="same-level">5. Same specificity in external (purple) and internal (orange) CSS: the later internal rule wins, so the text is orange.</p>
+
+      <!-- Case 6: !important beats everything, even inline -->
+      <p class="important-demo" style="color: #c62828;">6. <code>!important</code> in the external CSS beats the inline style (red): the text is teal.</p>
+    </section>
+
+    <section class="post">
+      <h2>Order of Precedence (Strongest to Weakest)</h2>
+      <ol>
+        <li><code>!important</code> declarations</li>
+        <li>Inline styles</li>
+        <li>ID selectors</li>
+        <li>Class selectors</li>
+        <li>Element selectors</li>
+        <li>For equal specificity, the rule written last in the source order</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Gautam Manchanda | HTML Practical File</p>
+  </footer>
+
+</body>
+</html>

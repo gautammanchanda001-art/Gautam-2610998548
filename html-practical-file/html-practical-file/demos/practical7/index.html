@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Hover Effects, Pseudo-elements and Animation</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      background-color: #f4f6fa;
+      color: #1b1f27;
+    }
+    header, footer {
+      background-color: #0b2545;
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 12px;
+    }
+    header h1 { margin: 0; }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    section {
+      background-color: #ffffff;
+      border: 1px solid #d5dbe5;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #0b2545;
+      border-bottom: 2px solid #b3202a;
+      padding-bottom: 4px;
+    }
+    code {
+      background-color: #eef1f6;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* =====================================================
+       1. PSEUDO-CLASSES: :hover, :active (and :focus)
+       ===================================================== */
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      margin: 6px 6px 6px 0;
+      background-color: #0b2545;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {                              /* mouse is over the button */
+      background-color: #b3202a;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+    .btn:active {                             /* button is being pressed  */
+      background-color: #7d1319;
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .btn:focus-visible {
+      outline: 3px solid #ffb300;
+      outline-offset: 3px;
+    }
+
+    /* Link */
+    .link-demo a {
+      color: #1565c0;
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    .link-demo a:hover  { color: #b3202a; text-decoration: underline; }
+    .link-demo a:active { color: #000000; }
+
+    /* List items */
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-width: 360px;
+    }
+    .menu-list li {
+      padding: 10px 14px;
+      border-bottom: 1px solid #d5dbe5;
+      transition: background-color 0.2s, padding-left 0.2s;
+    }
+    .menu-list li:hover  { background-color: #e3edf9; padding-left: 26px; }
+    .menu-list li:active { background-color: #bbd5f2; }
+
+    /* Table rows */
+    .hover-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 520px;
+    }
+    .hover-table th,
+    .hover-table td {
+      border: 1px solid #b8c2d1;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .hover-table th { background-color: #0b2545; color: #ffffff; }
+    .hover-table tbody tr:hover { background-color: #ffe9ea; }
+
+    /* Cards */
+    .card-row { display: flex; flex-wrap: wrap; gap: 16px; }
+    .card-hover {
+      flex: 1 1 200px;
+      padding: 16px;
+      background-color: #f4f6fa;
+      border: 1px solid #d5dbe5;
+      border-radius: 8px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card-hover:hover  { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(11, 37, 69, 0.2); }
+    .card-hover:active { transform: translateY(-2px); }
+
+    /* Input field */
+    .input-demo {
+      padding: 8px 10px;
+      border: 2px solid #8a97ab;
+      border-radius: 4px;
+      font-size: 1rem;
+      width: 100%;
+      max-width: 320px;
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-demo:hover { border-color: #0b2545; }
+    .input-demo:focus { outline: none; border-color: #b3202a; box-shadow: 0 0 0 3px rgba(179, 32, 42, 0.25); }
+
+    /* =====================================================
+       2. PSEUDO-ELEMENTS: ::before and ::after
+       The content is added by CSS, the HTML is not changed.
+       ===================================================== */
+
+    /* Decorative quotation marks */
+    blockquote {
+      margin: 0;
+      padding: 10px 20px;
+      background-color: #f4f6fa;
+      border-left: 4px solid #b3202a;
+      font-style: italic;
+    }
+    blockquote::before {
+      content: "\201C";                       /* opening quote */
+      font-size: 2.4rem;
+      color: #b3202a;
+      line-height: 0;
+      vertical-align: -0.35em;
+      margin-right: 6px;
+    }
+    blockquote::after {
+      content: "\201D";                       /* closing quote */
+      font-size: 2.4rem;
+      color: #b3202a;
+      line-height: 0;
+      vertical-align: -0.35em;
+      margin-left: 4px;
+    }
+
+    /* Functional content: a red star after required labels */
+    .required::after {
+      content: " *";
+      color: #c62828;
+      font-weight: 700;
+    }
+
+    /* Functional content: an arrow after every external link */
+    a.external::after {
+      content: " \2197";
+    }
+
+    /* Badge placed before the text */
+    .badge-new::before {
+      content: "NEW";
+      display: inline-block;
+      background-color: #b3202a;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Underline that grows on hover (an empty ::after box) */
+    .underline-grow {
+      position: relative;
+      display: inline-block;
+      font-weight: 700;
+      color: #0b2545;
+    }
+    .underline-grow::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 3px;
+      background-color: #b3202a;
+      transition: width 0.3s;
+    }
+    .underline-grow:hover::after { width: 100%; }
+
+    /* Tooltip created with attr() and ::after */
+    .tooltip {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dotted #0b2545;
+    }
+    .tooltip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #222222;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .tooltip:hover::after,
+    .tooltip:focus::after { opacity: 1; }
+
+    /* =====================================================
+       3. CSS ANIMATION
+       ===================================================== */
+
+    /* Fade an image in and out */
+    @keyframes fadeInOut {
+      0%   { opacity: 0; }
+      50%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .fade-image {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 8px;
+      animation: fadeInOut 4s ease-in-out infinite;
+    }
+
+    /* Heading slides in when the page loads */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .slide-in { animation: slideIn 0.8s ease-out both; }
+
+    /* Button that pulses and transforms on hover */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+    .btn-pulse { animation: pulse 1.6s ease-in-out infinite; }
+    .btn-pulse:hover {
+      animation: none;                        /* stop the pulse so the hover transform can apply */
+      background-color: #1d6fb8;
+      transform: rotate(-4deg) scale(1.15);
+    }
+
+    /* Respect the visitor's "reduce motion" setting */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="slide-in">Hover Effects, Pseudo-elements and Animation</h1>
+    <p>Move the mouse over the elements and press them to see the effects</p>
+  </header>
+
+  <main>
+
+    <!-- ============ 1. :hover and :active ============ -->
+    <section id="pseudo-classes">
+      <h2>1. Pseudo-classes: :hover and :active</h2>
+
+      <h3>Buttons</h3>
+      <button class="btn" type="button">Hover and press me</button>
+      <button class="btn" type="button">Second button</button>
+
+      <h3>Links</h3>
+      <p class="link-demo">
+        <a href="#pseudo-classes">First link</a>
+        <a href="#pseudo-elements">Second link</a>
+        <a href="#animation">Third link</a>
+      </p>
+
+      <h3>List items</h3>
+      <ul class="menu-list">
+        <li>Dashboard</li>
+        <li>Profile</li>
+        <li>Settings</li>
+        <li>Log out</li>
+      </ul>
+
+      <h3>Table rows</h3>
+      <table class="hover-table">
+        <thead>
+          <tr><th>Subject</th><th>Marks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTML</td><td>90</td></tr>
+          <tr><td>CSS</td><td>85</td></tr>
+          <tr><td>JavaScript</td><td>88</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Cards</h3>
+      <div class="card-row">
+        <div class="card-hover">Card One: it lifts when you hover.</div>
+        <div class="card-hover">Card Two: it drops slightly when pressed.</div>
+        <div class="card-hover">Card Three: shadow appears on hover.</div>
+      </div>
+
+      <h3>Input field</h3>
+      <input class="input-demo" type="text" placeholder="Hover over me and click to focus" aria-label="Demo input field">
+    </section>
+
+    <!-- ============ 2. ::before and ::after ============ -->
+    <section id="pseudo-elements">
+      <h2>2. Pseudo-elements: ::before and ::after</h2>
+
+      <h3>Decorative quotation marks</h3>
+      <blockquote>Good design is as little design as possible.</blockquote>
+
+      <h3>Functional content: required marker and external link arrow</h3>
+      <p><span class="required">Full Name</span></p>
+      <p><a class="external" href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></p>
+
+      <h3>Badge added before the text</h3>
+      <p class="badge-new">Responsive design lesson</p>
+
+      <h3>Underline that grows on hover</h3>
+      <p><span class="underline-grow">Hover over this text</span></p>
+
+      <h3>Tooltip created with attr()</h3>
+      <p>
+        Hover over or tab to
+        <span class="tooltip" tabindex="0" data-tip="Cascading Style Sheets">CSS</span>
+        to see the tooltip.
+      </p>
+    </section>
+
+    <!-- ============ 3. Animation ============ -->
+    <section id="animation">
+      <h2>3. CSS Animation</h2>
+
+      <h3>Image fading in and out</h3>
+      <img class="fade-image" src="images/sample.svg" alt="Sun rising over mountains" width="420" height="260">
+
+      <h3>Button that pulses and transforms on hover</h3>
+      <button class="btn btn-pulse" type="button">Animated button</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Gautam Manchanda | HTML Practical File</p>
+  </footer>
+
+</body>
+</html>

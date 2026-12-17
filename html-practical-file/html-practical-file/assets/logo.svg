@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">University logo placeholder</title>
+  <rect width="64" height="64" rx="12" fill="#0b2545"/>
+  <polygon points="32,12 58,25 32,38 6,25" fill="#ffffff"/>
+  <path d="M16 31v12c0 4 7 8 16 8s16-4 16-8V31l-16 8z" fill="#b3202a"/>
+  <rect x="54" y="25" width="3" height="18" fill="#ffffff"/>
+</svg>

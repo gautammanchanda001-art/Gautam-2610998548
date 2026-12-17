@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Grid System and Utility Classes</title>
+
+  <!-- Bootstrap 5 CSS from the jsDelivr CDN (an internet connection is required) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">MyBootstrapSite</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#top">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#grid">Grid</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cards">Cards</a></li>
+          <li class="nav-item"><a class="nav-link" href="#utilities">Utilities</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header id="top" class="bg-primary text-white text-center py-5">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Bootstrap Grid System and Utility Classes</h1>
+      <p class="lead mb-0">A responsive page layout built without writing custom CSS</p>
+    </div>
+  </header>
+
+  <main class="container my-5">
+
+    <!-- ================= GRID SYSTEM ================= -->
+    <section id="grid" class="mb-5">
+      <h2 class="border-bottom border-danger border-2 pb-2 mb-4">1. The 12-Column Grid</h2>
+
+      <p>Resize the window: columns sit side by side on medium screens and wider, and stack on small screens.</p>
+
+      <!-- Two columns: 8 + 4 = 12 -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-8">
+          <div class="bg-white border rounded p-3 text-center shadow-sm">col-12 col-md-8</div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="bg-white border rounded p-3 text-center shadow-sm">col-12 col-md-4</div>
+        </div>
+      </div>
+
+      <!-- Four equal columns: 2 per row on phones, 4 per row on medium screens -->
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="bg-white border rounded p-3 text-center shadow-sm">col-6 col-md-3</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="bg-white border rounded p-3 text-center shadow-sm">col-6 col-md-3</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="bg-white border rounded p-3 text-center shadow-sm">col-6 col-md-3</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="bg-white border rounded p-3 text-center shadow-sm">col-6 col-md-3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARDS IN A GRID ================= -->
+    <section id="cards" class="mb-5">
+      <h2 class="border-bottom border-danger border-2 pb-2 mb-4">2. Cards in a Responsive Grid</h2>
+
+      <!-- 1 card per row on phones, 2 on tablets, 3 on desktops -->
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title h5">Grid System</h3>
+              <p class="card-text">Rows and columns divide the page into 12 equal parts for any screen size.</p>
+            </div>
+            <div class="card-footer text-muted">Layout</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title h5">Breakpoints</h3>
+              <p class="card-text">Classes such as <code>col-md-6</code> and <code>col-lg-4</code> apply from a certain screen width.</p>
+            </div>
+            <div class="card-footer text-muted">Responsive</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title h5">Utility Classes</h3>
+              <p class="card-text">Small single-purpose classes control spacing, colour, text and display.</p>
+            </div>
+            <div class="card-footer text-muted">Styling</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UTILITY CLASSES ================= -->
+    <section id="utilities" class="mb-5">
+      <h2 class="border-bottom border-danger border-2 pb-2 mb-4">3. Utility Classes</h2>
+
+      <!-- Flex utilities -->
+      <div class="d-flex justify-content-between align-items-center bg-dark text-white rounded p-3 mb-3">
+        <span class="fw-bold">d-flex justify-content-between align-items-center</span>
+        <span class="badge bg-danger rounded-pill">New</span>
+      </div>
+
+      <!-- Spacing, text and colour utilities -->
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <div class="p-4 mb-2 bg-success text-white rounded">p-4 mb-2 bg-success text-white rounded</div>
+          <div class="p-2 bg-warning text-dark rounded text-uppercase fw-semibold">p-2 bg-warning text-uppercase fw-semibold</div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="p-3 border border-primary border-3 rounded-3 text-primary text-center fs-5">border border-3 rounded-3 text-primary fs-5</div>
+          <p class="text-end text-secondary mt-3 mb-0">text-end text-secondary mt-3</p>
+        </div>
+      </div>
+
+      <!-- Display (visibility) utilities -->
+      <div class="alert alert-info mt-4 d-none d-md-block" role="alert">
+        This message uses <code>d-none d-md-block</code>: it is hidden on phones and visible on medium screens and wider.
+      </div>
+      <div class="alert alert-warning mt-4 d-md-none" role="alert">
+        This message uses <code>d-md-none</code>: it is visible only on phones.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-dark text-white text-center py-3">
+    <div class="container">
+      <small>&copy; 2026 Gautam Manchanda | HTML Practical File</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JavaScript bundle (needed for the collapsing navbar) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

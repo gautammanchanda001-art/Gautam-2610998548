@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-labelledby="banner-title">
+  <title id="banner-title">Semantic HTML banner</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="1" stop-color="#1d6fb8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="300" fill="url(#bg)"/>
+
+  <!-- Heading text -->
+  <text x="40" y="140" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#ffffff">Semantic</text>
+  <text x="40" y="195" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#ffb4b8">HTML</text>
+
+  <!-- Page layout shapes: header, main, aside, footer -->
+  <rect x="320" y="40" width="240" height="32" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text x="440" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0b2545">header</text>
+
+  <rect x="320" y="84" width="150" height="124" rx="4" fill="#ffffff" opacity="0.8"/>
+  <text x="395" y="150" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0b2545">main</text>
+
+  <rect x="482" y="84" width="78" height="124" rx="4" fill="#ffffff" opacity="0.6"/>
+  <text x="521" y="150" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0b2545">aside</text>
+
+  <rect x="320" y="220" width="240" height="32" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text x="440" y="241" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0b2545">footer</text>
+</svg>
